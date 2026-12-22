@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Hero } from '@/components/home/Hero';
+import { BrandIdentity } from '@/components/brand/BrandIdentity';
 import { ServicesOverview } from '@/components/home/ServicesOverview';
 import { WhyChooseUs } from '@/components/home/WhyChooseUs';
 import { FeaturedProjects } from '@/components/home/FeaturedProjects';
@@ -10,12 +11,14 @@ import { buildPageMetadata } from '@/lib/seoConfig';
 import { getHomeFaqSchema } from '@/lib/schema';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'VLP Technologies | Web & Mobile App Development in Noida & Delhi NCR',
+  title: 'VLP Technologies | Software Company in Noida for Web & Mobile Apps',
   description:
-    'VLP Technologies is a web development company in Noida and Delhi NCR. We build SEO-optimized websites, MERN Stack applications, Next.js products, and React Native mobile apps.',
+    'VLP Technologies is a software company in Noida, India. Official website: vlptechnology.com. We build websites, web applications, and mobile apps for businesses in Delhi NCR.',
   path: '/',
   keywords: [
     'VLP Technologies',
+    'VLP Technologies software company',
+    'VLP Technologies Noida',
     'web development company Noida',
     'mobile app development Delhi NCR',
     'SEO web development Noida',
@@ -34,6 +37,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <Hero />
+      <BrandIdentity />
       <ServicesOverview />
       <WhyChooseUs />
       <FeaturedProjects />

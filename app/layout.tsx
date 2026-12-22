@@ -13,11 +13,11 @@ const inter = Inter({ subsets: ['latin'] });
 export const metadata: Metadata = {
   metadataBase: new URL(seoConfig.baseUrl),
   title: {
-    default: 'VLP Technologies | Web & Mobile App Development in Noida & Delhi NCR',
+    default: 'VLP Technologies | Software Company in Noida for Web & Mobile Apps',
     template: '%s',
   },
   description:
-    'VLP Technologies is a web development and mobile app development company in Noida and Delhi NCR. We build SEO-optimized websites, MERN Stack apps, Next.js products, and React Native apps.',
+    'VLP Technologies is a software company in Noida, India. Official website: vlptechnology.com. We build websites, web applications, and mobile apps for businesses in Delhi NCR.',
   applicationName: seoConfig.brandName,
   keywords: seoConfig.keywords.primary.join(', '),
   authors: [{ name: seoConfig.brandName, url: seoConfig.baseUrl }],
@@ -51,9 +51,9 @@ export const metadata: Metadata = {
   },
   manifest: '/site.webmanifest',
   openGraph: {
-    title: 'VLP Technologies | Web & Mobile App Development in Noida & Delhi NCR',
+    title: 'VLP Technologies | Software Company in Noida for Web & Mobile Apps',
     description:
-      'VLP Technologies builds SEO-optimized websites and mobile apps for businesses in Noida and Delhi NCR.',
+      'VLP Technologies is a software company in Noida, India. Official website: vlptechnology.com.',
     url: `${seoConfig.baseUrl}/`,
     siteName: seoConfig.brandName,
     type: 'website',

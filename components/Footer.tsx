@@ -9,6 +9,7 @@ export function Footer() {
     { name: 'Services', href: '/services' },
     { name: 'Projects', href: '/projects' },
     { name: 'About Us', href: '/about' },
+    { name: 'VLP Technologies', href: '/vlp-technologies' },
     { name: 'Contact', href: '/contact' },
     { name: 'Get Quote', href: '/get-quote' },
   ];

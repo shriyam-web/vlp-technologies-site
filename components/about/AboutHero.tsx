@@ -10,8 +10,8 @@ export function AboutHero() {
             </span>
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            We are a passionate team of developers and designers committed to creating 
-            innovative digital solutions that drive business growth and deliver exceptional user experiences.
+            VLP Technologies is a software company in Noida, India. We design and develop
+            websites, web applications, and mobile apps for businesses in Delhi NCR and across India.
           </p>
         </div>
       </div>

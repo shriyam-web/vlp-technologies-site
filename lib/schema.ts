@@ -14,7 +14,10 @@ export function getSiteGraphSchema() {
         name: seoConfig.company.name,
         legalName: seoConfig.company.legalName,
         alternateName: seoConfig.brandAliases,
+        slogan: seoConfig.company.slogan,
         description: seoConfig.company.description,
+        disambiguatingDescription: seoConfig.company.disambiguatingDescription,
+        additionalType: 'https://en.wikipedia.org/wiki/Software_company',
         url: canonicalUrl('/'),
         logo: {
           '@type': 'ImageObject',
@@ -26,6 +29,17 @@ export function getSiteGraphSchema() {
         email: seoConfig.company.email,
         telephone: seoConfig.company.phone,
         foundingDate: seoConfig.company.founded,
+        foundingLocation: {
+          '@type': 'Place',
+          name: 'Noida, Uttar Pradesh, India',
+        },
+        knowsAbout: seoConfig.knowsAbout,
+        brand: {
+          '@type': 'Brand',
+          name: seoConfig.brandName,
+          url: canonicalUrl('/'),
+          logo: `${seoConfig.baseUrl}/logo-square.png`,
+        },
         sameAs: [
           seoConfig.socialMedia.linkedin,
           seoConfig.socialMedia.twitter,
@@ -68,9 +82,12 @@ export function getSiteGraphSchema() {
         '@type': ['LocalBusiness', 'ProfessionalService'],
         '@id': localBusinessId,
         name: seoConfig.company.name,
+        alternateName: seoConfig.brandAliases,
         image: `${seoConfig.baseUrl}/og-image.png`,
         logo: `${seoConfig.baseUrl}/logo-square.png`,
         description: seoConfig.company.description,
+        disambiguatingDescription: seoConfig.company.disambiguatingDescription,
+        knowsAbout: seoConfig.knowsAbout,
         url: canonicalUrl('/'),
         telephone: seoConfig.company.phone,
         email: seoConfig.company.email,
@@ -115,6 +132,21 @@ export function getHomeFaqSchema() {
         text: faq.answer,
       },
     })),
+  };
+}
+
+export function getBrandPageSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    '@id': `${canonicalUrl('/vlp-technologies')}#about`,
+    url: canonicalUrl('/vlp-technologies'),
+    name: 'VLP Technologies Software Company',
+    description: seoConfig.company.description,
+    inLanguage: 'en-IN',
+    isPartOf: { '@id': `${seoConfig.baseUrl}/#website` },
+    about: { '@id': `${seoConfig.baseUrl}/#organization` },
+    mainEntity: { '@id': `${seoConfig.baseUrl}/#organization` },
   };
 }
 

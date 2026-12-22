@@ -77,7 +77,7 @@ export function Hero() {
                 </span>
               </h1>
               <p className="text-xl text-gray-300 max-w-lg">
-                VLP Technologies builds SEO-optimized websites and mobile apps for businesses in Noida, Delhi NCR, and across India.
+                VLP Technologies is a software company in Noida. We build SEO-optimized websites and mobile apps for businesses in Delhi NCR and across India.
                 From startups to enterprises, we have delivered 50+ successful projects with a focus on speed, rankings, and conversions.
               </p>
             </div>

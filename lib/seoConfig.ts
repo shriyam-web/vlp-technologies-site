@@ -3,14 +3,23 @@ import type { Metadata } from 'next';
 export const seoConfig = {
   baseUrl: 'https://vlptechnology.com',
   brandName: 'VLP Technologies',
-  brandAliases: ['VLP Tech', 'VLP Technologies Noida'],
+  brandAliases: [
+    'VLP Tech',
+    'VLP Technologies Noida',
+    'VLP Technologies India',
+    'VLP Technologies Software Company',
+  ],
 
   company: {
     name: 'VLP Technologies',
     shortName: 'VLP Tech',
     legalName: 'VLP Technologies',
+    slogan: 'Software company in Noida for websites and mobile apps',
+    industry: 'Software company',
     description:
-      'VLP Technologies is a web development and mobile app development company in Noida and Delhi NCR, building SEO-optimized websites, MERN Stack applications, Next.js products, and React Native apps.',
+      'VLP Technologies is a software company in Noida, India. The official website is vlptechnology.com. We build websites, web applications, and mobile apps for businesses in Delhi NCR and across India.',
+    disambiguatingDescription:
+      'VLP Technologies is the official brand of a Noida-based software company that builds websites and mobile apps. It is unrelated to virus-like particle biotechnology, vaccine platforms, or other organizations that use the VLP acronym.',
     phone: '+91-9648974867',
     email: 'shriyamparashar5@gmail.com',
     founded: '2020',
@@ -116,11 +125,21 @@ export const seoConfig = {
   },
 
   socialMedia: {
-    linkedin: 'https://linkedin.com/company/vlp-technologies',
+    linkedin: 'https://www.linkedin.com/company/vlp-technologies-web-mobile-app-developers',
     twitter: 'https://twitter.com/vlptech',
     github: 'https://github.com/vlptech',
     facebook: 'https://facebook.com/vlptechnologies',
   },
+
+  knowsAbout: [
+    'Software development',
+    'Web development',
+    'Mobile app development',
+    'SEO web development',
+    'MERN Stack development',
+    'Next.js development',
+    'React Native development',
+  ],
 
   ogImage: {
     url: '/og-image.png',
@@ -178,6 +197,26 @@ export function buildPageMetadata({
 }
 
 export const homeFaqs = [
+  {
+    question: 'What is VLP Technologies?',
+    answer:
+      'VLP Technologies is a software company in Noida, India. The official website is https://vlptechnology.com. We design and develop websites, web applications, and mobile apps for businesses in Delhi NCR and across India.',
+  },
+  {
+    question: 'What does VLP stand for at VLP Technologies?',
+    answer:
+      'On this website, VLP Technologies is the company brand name. VLP Technologies is a software company that builds websites and mobile apps. It is not a biotechnology, vaccine, or virus-like particle business.',
+  },
+  {
+    question: 'Is VLP Technologies a biotech or vaccine company?',
+    answer:
+      'No. VLP Technologies is a software company. We provide web development, mobile app development, and SEO-focused digital products. We are not affiliated with virus-like particle research or vaccine companies that use the VLP acronym.',
+  },
+  {
+    question: 'What is the official website of VLP Technologies?',
+    answer:
+      'The official website of VLP Technologies is https://vlptechnology.com. Use this domain for company information, services, quotes, and contact details.',
+  },
   {
     question: 'What does VLP Technologies do?',
     answer:
