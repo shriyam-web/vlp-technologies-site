@@ -1,5 +1,7 @@
 import Link from 'next/link';
-import { Code, Mail, Phone, MapPin, Linkedin, Twitter, Github } from 'lucide-react';
+import Image from 'next/image';
+import { Mail, Phone, MapPin, Linkedin, Twitter, Github } from 'lucide-react';
+import { seoConfig } from '@/lib/seoConfig';
 
 export function Footer() {
   const quickLinks = [
@@ -12,40 +14,45 @@ export function Footer() {
   ];
 
   const services = [
-    { name: 'Web Development', href: '/services#web' },
-    { name: 'Mobile App Development', href: '/services#mobile' },
-    { name: 'React.js Development', href: '/services#react' },
-    { name: 'React Native Development', href: '/services#react-native' },
+    { name: 'Web Development in Noida', href: '/web-development-noida' },
+    { name: 'Web Development in Delhi', href: '/web-development-delhi' },
+    { name: 'SEO Web Development', href: '/seo-web-development-noida' },
+    { name: 'Mobile App Development', href: '/mobile-app-development-noida' },
+    { name: 'MERN Stack Development', href: '/mern-stack-development-noida' },
+    { name: 'Next.js Development', href: '/nextjs-development-noida' },
   ];
 
   return (
     <footer className="bg-gray-900 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Company Info */}
           <div>
-            <Link href="/" className="flex items-center space-x-2 mb-4">
-              <Code className="h-8 w-8 text-blue-400" />
+            <Link href="/" className="flex items-center space-x-3 mb-4">
+              <Image
+                src="/logo-square.png"
+                alt="VLP Technologies"
+                width={48}
+                height={48}
+                className="h-12 w-12 rounded-md"
+              />
               <span className="font-bold text-xl">VLP Technologies</span>
             </Link>
             <p className="text-gray-300 mb-4">
-              Building innovative web and mobile solutions with cutting-edge technologies.
-              Your trusted partner for digital transformation.
+              VLP Technologies builds SEO-optimized websites and mobile apps for businesses in Noida, Delhi NCR, and across India.
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+              <a href={seoConfig.socialMedia.linkedin} className="text-gray-300 hover:text-blue-400 transition-colors duration-200" rel="noopener noreferrer" target="_blank" aria-label="VLP Technologies on LinkedIn">
                 <Linkedin className="h-5 w-5" />
               </a>
-              <a href="#" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+              <a href={seoConfig.socialMedia.twitter} className="text-gray-300 hover:text-blue-400 transition-colors duration-200" rel="noopener noreferrer" target="_blank" aria-label="VLP Technologies on Twitter">
                 <Twitter className="h-5 w-5" />
               </a>
-              <a href="#" className="text-gray-300 hover:text-blue-400 transition-colors duration-200">
+              <a href={seoConfig.socialMedia.github} className="text-gray-300 hover:text-blue-400 transition-colors duration-200" rel="noopener noreferrer" target="_blank" aria-label="VLP Technologies on GitHub">
                 <Github className="h-5 w-5" />
               </a>
             </div>
           </div>
 
-          {/* Quick Links */}
           <div>
             <h3 className="font-semibold text-lg mb-4">Quick Links</h3>
             <ul className="space-y-2">
@@ -62,7 +69,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Services */}
           <div>
             <h3 className="font-semibold text-lg mb-4">Services</h3>
             <ul className="space-y-2">
@@ -79,21 +85,24 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact Info */}
           <div>
             <h3 className="font-semibold text-lg mb-4">Contact Info</h3>
             <div className="space-y-3">
               <div className="flex items-center space-x-3">
                 <Mail className="h-5 w-5 text-blue-400" />
-                <span className="text-gray-300">shriyamparashar5@gmail.com</span>
+                <a href={`mailto:${seoConfig.company.email}`} className="text-gray-300 hover:text-blue-400">
+                  {seoConfig.company.email}
+                </a>
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="h-5 w-5 text-blue-400" />
-                <span className="text-gray-300">+91 9648974867</span>
+                <a href="tel:+919648974867" className="text-gray-300 hover:text-blue-400">
+                  +91 9648974867
+                </a>
               </div>
               <div className="flex items-center space-x-3">
                 <MapPin className="h-5 w-5 text-blue-400" />
-                <span className="text-gray-300">Noida, India</span>
+                <span className="text-gray-300">Noida, Delhi NCR, India</span>
               </div>
             </div>
           </div>

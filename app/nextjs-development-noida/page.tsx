@@ -1,35 +1,21 @@
 import { Metadata } from 'next';
-import { seoConfig } from '@/lib/seoConfig';
+import { buildPageMetadata, seoConfig } from '@/lib/seoConfig';
 
-export const metadata: Metadata = {
-  title: 'Next.js Development in Noida | VijayLaxmi Technologies | VLP Tech',
-  description: 'Expert Next.js development services in Noida by VLP Technologies. SSR, SSG, API routes, SEO-optimized. Fast, scalable Next.js applications. Expert Next.js developers.',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Next.js Development in Noida | VLP Technologies',
+  description: 'Next.js development in Noida by VLP Technologies. Fast, SEO-optimized applications with SSR, SSG, and scalable architecture.',
+  path: '/nextjs-development-noida',
   keywords: [
     'Next.js development Noida',
     'Next.js developer Noida',
-    'Next.js development company',
-    'SSR development',
-    'static site generation',
-    'Next.js SEO',
-    'fast website Next.js',
-    'Next.js API routes',
-  ].join(', '),
-  openGraph: {
-    title: 'Next.js Development in Noida | VijayLaxmi Technologies',
-    description: 'Professional Next.js development by VLP Technologies in Noida for fast, SEO-optimized web applications.',
-    url: `${seoConfig.baseUrl}/nextjs-development-noida`,
-    type: 'website',
-    locale: 'en_IN',
-  },
-  alternates: {
-    canonical: `${seoConfig.baseUrl}/nextjs-development-noida`,
-  },
-};
+    'VLP Technologies',
+  ],
+});
 
 export default function NextjsDevelopmentNoida() {
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
         <div className="text-center mb-16">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
             Next.js Development in Noida
@@ -181,7 +167,7 @@ export default function NextjsDevelopmentNoida() {
 
         <div className="mt-16 pt-8 border-t border-gray-200">
           <p className="text-gray-600 text-center text-sm">
-            VijayLaxmi Technologies | Next.js Development Company in Noida |
+            VLP Technologies | Next.js Development Company in Noida |
             <span className="font-semibold"> Phone: {seoConfig.company.phone}</span> |
             <span className="font-semibold"> Email: {seoConfig.company.email}</span>
           </p>

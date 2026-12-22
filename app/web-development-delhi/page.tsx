@@ -1,43 +1,28 @@
 import { Metadata } from 'next';
-import { seoConfig } from '@/lib/seoConfig';
+import { buildPageMetadata, seoConfig } from '@/lib/seoConfig';
 
-export const metadata: Metadata = {
-  title: 'Web Development Services in Delhi | VijayLaxmi Technologies | VLP Tech',
-  description: 'Professional web development services in Delhi & NCR by VLP Technologies. Custom React.js development, responsive design, SEO-friendly websites. Expert team in Delhi NCR.',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Web Development Services in Delhi | VLP Technologies',
+  description: 'Professional web development services in Delhi and NCR by VLP Technologies. Custom React.js development, responsive design, and SEO-friendly websites.',
+  path: '/web-development-delhi',
   keywords: [
     'web development Delhi',
-    'website development Delhi NCR',
+    'web development company Delhi NCR',
     'React.js development Delhi',
-    'web developer Delhi',
-    'web design Delhi',
-    'web development services Delhi',
-    'custom web development Delhi',
-    'web application development Delhi',
-    'responsive web design Delhi',
-    'SEO friendly web development Delhi',
-  ].join(', '),
-  openGraph: {
-    title: 'Web Development Services in Delhi | VijayLaxmi Technologies',
-    description: 'Expert web development services in Delhi & NCR using React.js, Node.js, and modern technologies by VLP Technologies.',
-    url: `${seoConfig.baseUrl}/web-development-delhi`,
-    type: 'website',
-    locale: 'en_IN',
-  },
-  alternates: {
-    canonical: `${seoConfig.baseUrl}/web-development-delhi`,
-  },
-};
+    'VLP Technologies',
+  ],
+});
 
 export default function WebDevelopmentDelhi() {
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
         <div className="text-center mb-16">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
             Web Development Services in Delhi & NCR
           </h1>
           <p className="text-xl text-gray-600 mb-8">
-            VijayLaxmi Technologies - Premier web development company serving Delhi and National Capital Region
+            VLP Technologies - Premier web development company serving Delhi and National Capital Region
           </p>
         </div>
 
@@ -128,7 +113,7 @@ export default function WebDevelopmentDelhi() {
 
         <div className="mt-16 pt-8 border-t border-gray-200">
           <p className="text-gray-600 text-center text-sm">
-            VijayLaxmi Technologies | Web Development Services in Delhi & NCR |
+            VLP Technologies | Web Development Services in Delhi & NCR |
             <span className="font-semibold"> Phone: {seoConfig.company.phone}</span> |
             <span className="font-semibold"> Email: {seoConfig.company.email}</span>
           </p>

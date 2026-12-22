@@ -1,35 +1,21 @@
 import { Metadata } from 'next';
-import { seoConfig } from '@/lib/seoConfig';
+import { buildPageMetadata, seoConfig } from '@/lib/seoConfig';
 
-export const metadata: Metadata = {
-  title: 'SEO-Optimized Web Development in Noida | VijayLaxmi Technologies',
-  description: 'Expert SEO-friendly web development services in Noida by VLP Technologies. High-ranking websites using MERN Stack, Next.js. Organic traffic expertise.',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'SEO-Optimized Web Development in Noida | VLP Technologies',
+  description: 'SEO-friendly web development in Noida by VLP Technologies. High-ranking websites built with MERN Stack and Next.js for stronger organic visibility.',
+  path: '/seo-web-development-noida',
   keywords: [
     'SEO web development Noida',
     'SEO optimized website Noida',
-    'SEO friendly web design Noida',
-    'organic ranking web development',
-    'SEO website development',
-    'search engine optimized websites',
-    'ranking web developer Noida',
-    'high ranking website Noida',
-  ].join(', '),
-  openGraph: {
-    title: 'SEO-Optimized Web Development in Noida | VijayLaxmi Technologies',
-    description: 'Get high-ranking, SEO-optimized websites built by VLP Technologies in Noida.',
-    url: `${seoConfig.baseUrl}/seo-web-development-noida`,
-    type: 'website',
-    locale: 'en_IN',
-  },
-  alternates: {
-    canonical: `${seoConfig.baseUrl}/seo-web-development-noida`,
-  },
-};
+    'VLP Technologies',
+  ],
+});
 
 export default function SEOWebDevelopmentNoida() {
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
         <div className="text-center mb-16">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
             SEO-Optimized Web Development in Noida
@@ -43,7 +29,7 @@ export default function SEOWebDevelopmentNoida() {
           <div className="space-y-4">
             <h2 className="text-2xl font-bold text-gray-900">SEO is Our Core USP</h2>
             <p className="text-gray-700 mb-4">
-              At VijayLaxmi Technologies, we don't just build websites—we build websites that rank. Every project is designed with SEO at its core, ensuring maximum organic visibility from day one.
+              At VLP Technologies, we don't just build websites—we build websites that rank. Every project is designed with SEO at its core, ensuring maximum organic visibility from day one.
             </p>
             <ul className="space-y-3 text-gray-700">
               <li>✓ Technical SEO optimized from ground up</li>
@@ -153,7 +139,7 @@ export default function SEOWebDevelopmentNoida() {
 
         <div className="mt-16 pt-8 border-t border-gray-200">
           <p className="text-gray-600 text-center text-sm">
-            VijayLaxmi Technologies | SEO Web Development Company in Noida |
+            VLP Technologies | SEO Web Development Company in Noida |
             <span className="font-semibold"> Phone: {seoConfig.company.phone}</span> |
             <span className="font-semibold"> Email: {seoConfig.company.email}</span>
           </p>

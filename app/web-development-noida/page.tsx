@@ -1,43 +1,28 @@
 import { Metadata } from 'next';
-import { seoConfig } from '@/lib/seoConfig';
+import { buildPageMetadata, seoConfig } from '@/lib/seoConfig';
 
-export const metadata: Metadata = {
-  title: 'Web Development Services in Noida | VijayLaxmi Technologies | VLP Tech',
-  description: 'Professional web development services in Noida by VLP Technologies. Custom React.js development, responsive design, SEO-friendly websites. Expert developers in Sector 63 Noida.',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Web Development Services in Noida | VLP Technologies',
+  description: 'Professional web development services in Noida by VLP Technologies. Custom React.js development, responsive design, and SEO-friendly websites.',
+  path: '/web-development-noida',
   keywords: [
     'web development Noida',
-    'website development services Noida',
-    'React.js development Noida',
-    'custom web development Noida',
-    'web developer Noida',
-    'web design Noida',
-    'Sector 63 Noida',
-    'IT Park Noida',
     'web development company Noida',
-    'hire web developer Noida',
-  ].join(', '),
-  openGraph: {
-    title: 'Web Development Services in Noida | VijayLaxmi Technologies',
-    description: 'Expert web development services in Noida using React.js, Node.js, and modern technologies by VLP Technologies.',
-    url: `${seoConfig.baseUrl}/web-development-noida`,
-    type: 'website',
-    locale: 'en_IN',
-  },
-  alternates: {
-    canonical: `${seoConfig.baseUrl}/web-development-noida`,
-  },
-};
+    'React.js development Noida',
+    'VLP Technologies',
+  ],
+});
 
 export default function WebDevelopmentNoida() {
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
         <div className="text-center mb-16">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
             Web Development Services in Noida
           </h1>
           <p className="text-xl text-gray-600 mb-8">
-            VijayLaxmi Technologies (VLP Tech) - Expert web developers in Noida delivering cutting-edge solutions
+            VLP Technologies - Expert web developers in Noida delivering cutting-edge solutions
           </p>
         </div>
 
@@ -108,7 +93,7 @@ export default function WebDevelopmentNoida() {
 
         <div className="mt-16 pt-8 border-t border-gray-200">
           <p className="text-gray-600 text-center text-sm">
-            VijayLaxmi Technologies | Web Development Company in Noida, Uttar Pradesh | 
+            VLP Technologies | Web Development Company in Noida, Uttar Pradesh | 
             <span className="font-semibold"> Phone: {seoConfig.company.phone}</span> | 
             <span className="font-semibold"> Email: {seoConfig.company.email}</span>
           </p>

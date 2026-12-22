@@ -1,35 +1,21 @@
 import { Metadata } from 'next';
-import { seoConfig } from '@/lib/seoConfig';
+import { buildPageMetadata, seoConfig } from '@/lib/seoConfig';
 
-export const metadata: Metadata = {
-  title: 'Speed Optimized Websites in Noida | VijayLaxmi Technologies | VLP Tech',
-  description: 'Ultra-fast, Core Web Vitals optimized websites in Noida by VLP Technologies. Lightning-speed pages, better Google rankings, improved user experience.',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Speed Optimized Websites in Noida | VLP Technologies',
+  description: 'Speed-optimized websites in Noida by VLP Technologies. Core Web Vitals improvements, faster pages, and a better user experience.',
+  path: '/speed-optimized-websites-noida',
   keywords: [
     'speed optimized websites Noida',
-    'fast website development Noida',
     'Core Web Vitals optimization',
-    'website speed optimization',
-    'Lighthouse score optimization',
-    'page speed improvement',
-    'performance optimization Noida',
-    'fast loading websites',
-  ].join(', '),
-  openGraph: {
-    title: 'Speed Optimized Websites in Noida | VijayLaxmi Technologies',
-    description: 'Get lightning-fast websites that rank higher and convert better. Core Web Vitals optimization by VLP Technologies.',
-    url: `${seoConfig.baseUrl}/speed-optimized-websites-noida`,
-    type: 'website',
-    locale: 'en_IN',
-  },
-  alternates: {
-    canonical: `${seoConfig.baseUrl}/speed-optimized-websites-noida`,
-  },
-};
+    'VLP Technologies',
+  ],
+});
 
 export default function SpeedOptimizedWebsitesNoida() {
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
         <div className="text-center mb-16">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
             Lightning-Fast Websites in Noida
@@ -184,7 +170,7 @@ export default function SpeedOptimizedWebsitesNoida() {
 
         <div className="mt-16 pt-8 border-t border-gray-200">
           <p className="text-gray-600 text-center text-sm">
-            VijayLaxmi Technologies | Speed Optimization Company in Noida |
+            VLP Technologies | Speed Optimization Company in Noida |
             <span className="font-semibold"> Phone: {seoConfig.company.phone}</span> |
             <span className="font-semibold"> Email: {seoConfig.company.email}</span>
           </p>

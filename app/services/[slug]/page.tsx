@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { seoConfig } from '@/lib/seoConfig';
+import { buildPageMetadata, seoConfig } from '@/lib/seoConfig';
 
 interface ServicePageProps {
   params: {
@@ -21,21 +21,12 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     return {};
   }
 
-  return {
-    title: `${service.name} | VijayLaxmi Technologies`,
-    description: service.description,
-    keywords: service.keywords.join(', '),
-    openGraph: {
-      title: `${service.name} | VijayLaxmi Technologies`,
-      description: service.description,
-      url: `${seoConfig.baseUrl}/services/${service.slug}`,
-      type: 'website',
-      locale: 'en_IN',
-    },
-    alternates: {
-      canonical: `${seoConfig.baseUrl}/services/${service.slug}`,
-    },
-  };
+  return buildPageMetadata({
+    title: `${service.name} | VLP Technologies`,
+    description: `${service.description} Delivered by VLP Technologies in Noida and Delhi NCR.`,
+    path: `/services/${service.slug}`,
+    keywords: [...service.keywords, 'VLP Technologies'],
+  });
 }
 
 export default function ServicePage({ params }: ServicePageProps) {
@@ -47,7 +38,7 @@ export default function ServicePage({ params }: ServicePageProps) {
 
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
         <div className="text-center mb-16">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
             {service.name}
@@ -61,7 +52,7 @@ export default function ServicePage({ params }: ServicePageProps) {
           <div className="space-y-6">
             <h2 className="text-2xl font-bold text-gray-900">Expert {service.name} Solutions</h2>
             <p className="text-gray-700 leading-relaxed">
-              At VijayLaxmi Technologies (VLP Tech), we specialize in delivering high-quality {service.name.toLowerCase()} 
+              At VLP Technologies, we specialize in delivering high-quality {service.name.toLowerCase()}
               tailored to your business needs. Our expert team uses the latest technologies and best practices 
               to ensure your project is successful, scalable, and SEO-optimized.
             </p>

@@ -1,42 +1,27 @@
 import { Metadata } from 'next';
-import { seoConfig } from '@/lib/seoConfig';
+import { buildPageMetadata, seoConfig } from '@/lib/seoConfig';
 
-export const metadata: Metadata = {
-  title: 'Mobile App Development in Delhi | React Native iOS Android | VLP Tech',
-  description: 'Professional mobile app development services in Delhi & NCR by VLP Technologies. React Native, iOS, Android. Expert app developers in Delhi.',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Mobile App Development in Delhi | VLP Technologies',
+  description: 'Mobile app development in Delhi and NCR by VLP Technologies. React Native, iOS, and Android apps for startups and enterprises.',
+  path: '/mobile-app-development-delhi',
   keywords: [
     'mobile app development Delhi',
     'React Native development Delhi',
-    'app developer Delhi',
-    'iOS development Delhi NCR',
-    'Android development Delhi',
-    'mobile application development Delhi',
-    'app development company Delhi',
-    'cross-platform app development Delhi',
-    'app development Delhi NCR',
-  ].join(', '),
-  openGraph: {
-    title: 'Mobile App Development in Delhi | VijayLaxmi Technologies',
-    description: 'Expert mobile app development services in Delhi & NCR using React Native and native technologies by VLP Technologies.',
-    url: `${seoConfig.baseUrl}/mobile-app-development-delhi`,
-    type: 'website',
-    locale: 'en_IN',
-  },
-  alternates: {
-    canonical: `${seoConfig.baseUrl}/mobile-app-development-delhi`,
-  },
-};
+    'VLP Technologies',
+  ],
+});
 
 export default function MobileAppDevelopmentDelhi() {
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
         <div className="text-center mb-16">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
             Mobile App Development in Delhi & NCR
           </h1>
           <p className="text-xl text-gray-600 mb-8">
-            VijayLaxmi Technologies - Leading mobile app development company in Delhi serving startups and enterprises
+            VLP Technologies - Leading mobile app development company in Delhi serving startups and enterprises
           </p>
         </div>
 
@@ -128,7 +113,7 @@ export default function MobileAppDevelopmentDelhi() {
 
         <div className="mt-16 pt-8 border-t border-gray-200">
           <p className="text-gray-600 text-center text-sm">
-            VijayLaxmi Technologies | Mobile App Development Company in Delhi & NCR |
+            VLP Technologies | Mobile App Development Company in Delhi & NCR |
             <span className="font-semibold"> Phone: {seoConfig.company.phone}</span> |
             <span className="font-semibold"> Email: {seoConfig.company.email}</span>
           </p>

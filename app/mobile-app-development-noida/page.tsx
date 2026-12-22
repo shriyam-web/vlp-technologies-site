@@ -1,42 +1,27 @@
 import { Metadata } from 'next';
-import { seoConfig } from '@/lib/seoConfig';
+import { buildPageMetadata, seoConfig } from '@/lib/seoConfig';
 
-export const metadata: Metadata = {
-  title: 'Mobile App Development in Noida | React Native | VijayLaxmi Technologies',
-  description: 'Professional mobile app development services in Noida by VLP Technologies. React Native, iOS, Android development. Expert developers in Noida.',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Mobile App Development in Noida | VLP Technologies',
+  description: 'Mobile app development in Noida by VLP Technologies. React Native, iOS, and Android apps for startups and growing businesses.',
+  path: '/mobile-app-development-noida',
   keywords: [
     'mobile app development Noida',
     'React Native development Noida',
-    'app developer Noida',
-    'iOS development Noida',
-    'Android development Noida',
-    'mobile application development Noida',
-    'app development company Noida',
-    'cross-platform app development Noida',
-    'native app development Noida',
-  ].join(', '),
-  openGraph: {
-    title: 'Mobile App Development in Noida | VijayLaxmi Technologies',
-    description: 'Expert mobile app development services in Noida using React Native and native technologies by VLP Technologies.',
-    url: `${seoConfig.baseUrl}/mobile-app-development-noida`,
-    type: 'website',
-    locale: 'en_IN',
-  },
-  alternates: {
-    canonical: `${seoConfig.baseUrl}/mobile-app-development-noida`,
-  },
-};
+    'VLP Technologies',
+  ],
+});
 
 export default function MobileAppDevelopmentNoida() {
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
         <div className="text-center mb-16">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
             Mobile App Development in Noida
           </h1>
           <p className="text-xl text-gray-600 mb-8">
-            VijayLaxmi Technologies - Expert mobile app developers in Noida creating innovative iOS and Android solutions
+            VLP Technologies - Expert mobile app developers in Noida creating innovative iOS and Android solutions
           </p>
         </div>
 
@@ -136,7 +121,7 @@ export default function MobileAppDevelopmentNoida() {
 
         <div className="mt-16 pt-8 border-t border-gray-200">
           <p className="text-gray-600 text-center text-sm">
-            VijayLaxmi Technologies | Mobile App Development Company in Noida |
+            VLP Technologies | Mobile App Development Company in Noida |
             <span className="font-semibold"> Phone: {seoConfig.company.phone}</span> |
             <span className="font-semibold"> Email: {seoConfig.company.email}</span>
           </p>

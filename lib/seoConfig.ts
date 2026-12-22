@@ -1,12 +1,16 @@
+import type { Metadata } from 'next';
+
 export const seoConfig = {
-  baseUrl: 'https://vlptechnology.in',
-  brandName: 'VijayLaxmi Technologies',
-  brandAliases: ['VLP Technologies', 'Vijay Laxmi Technologies'],
+  baseUrl: 'https://vlptechnology.com',
+  brandName: 'VLP Technologies',
+  brandAliases: ['VLP Tech', 'VLP Technologies Noida'],
 
   company: {
-    name: 'VijayLaxmi Technologies',
+    name: 'VLP Technologies',
     shortName: 'VLP Tech',
-    description: 'Expert SEO-optimized web development company specializing in MERN Stack, Next.js, and speed-optimized websites in Noida and Delhi NCR',
+    legalName: 'VLP Technologies',
+    description:
+      'VLP Technologies is a web development and mobile app development company in Noida and Delhi NCR, building SEO-optimized websites, MERN Stack applications, Next.js products, and React Native apps.',
     phone: '+91-9648974867',
     email: 'shriyamparashar5@gmail.com',
     founded: '2020',
@@ -37,55 +41,60 @@ export const seoConfig = {
     {
       name: 'SEO-Optimized Web Development',
       slug: 'seo-optimized-web-development',
-      description: 'High-performance, SEO-friendly web applications built with MERN Stack and Next.js for maximum organic visibility',
+      description:
+        'High-performance, SEO-friendly web applications built with MERN Stack and Next.js for maximum organic visibility',
       keywords: ['SEO web development', 'SEO-friendly websites', 'organic ranking', 'SEO optimization'],
     },
     {
       name: 'MERN Stack Development',
       slug: 'mern-stack-development',
-      description: 'Full-stack web application development using MongoDB, Express, React, and Node.js',
+      description:
+        'Full-stack web application development using MongoDB, Express, React, and Node.js',
       keywords: ['MERN stack', 'MERN development', 'full stack development', 'JavaScript development'],
     },
     {
       name: 'Next.js Development',
       slug: 'nextjs-development',
-      description: 'Modern, lightning-fast web applications with Next.js featuring SSR, SSG, and built-in SEO optimization',
+      description:
+        'Modern, lightning-fast web applications with Next.js featuring SSR, SSG, and built-in SEO optimization',
       keywords: ['Next.js development', 'Next.js apps', 'SSR development', 'static site generation'],
     },
     {
       name: 'Speed Optimized Websites',
       slug: 'speed-optimized-websites',
-      description: 'Ultra-fast, performance-optimized websites with Core Web Vitals optimization for better user experience and rankings',
+      description:
+        'Ultra-fast, performance-optimized websites with Core Web Vitals optimization for better user experience and rankings',
       keywords: ['website speed optimization', 'Core Web Vitals', 'page speed', 'performance optimization'],
     },
     {
       name: 'E-Commerce Solutions',
       slug: 'ecommerce-development',
-      description: 'SEO-optimized e-commerce platforms with conversion-focused design and fast loading times',
+      description:
+        'SEO-optimized e-commerce platforms with conversion-focused design and fast loading times',
       keywords: ['e-commerce development', 'online store', 'SEO ecommerce', 'conversion optimization'],
     },
     {
       name: 'Web Application Development',
       slug: 'web-application-development',
-      description: 'Custom enterprise web applications with scalable architecture and SEO best practices',
+      description:
+        'Custom enterprise web applications with scalable architecture and SEO best practices',
       keywords: ['web application', 'custom development', 'enterprise apps', 'scalable solutions'],
     },
   ],
 
   keywords: {
     primary: [
-      'VijayLaxmi Technologies',
       'VLP Technologies',
-      'Vijay Laxmi Technologies',
+      'VLP Tech',
+      'web development company Noida',
       'SEO web development Noida',
       'MERN Stack development',
       'Next.js development Noida',
+      'mobile app development Noida',
       'speed optimized websites',
-      'SEO optimized web development',
-      'fast websites Noida',
     ],
     secondary: [
-      'web development company Noida',
+      'web development company Delhi NCR',
       'MERN Stack developer',
       'Next.js expert',
       'SEO friendly web design',
@@ -94,8 +103,7 @@ export const seoConfig = {
       'React.js development',
       'Node.js development',
       'web application development',
-      'organic ranking expert',
-      'SEO web development Delhi',
+      'React Native development',
     ],
     location: [
       'Noida',
@@ -113,41 +121,86 @@ export const seoConfig = {
     github: 'https://github.com/vlptech',
     facebook: 'https://facebook.com/vlptechnologies',
   },
+
+  ogImage: {
+    url: '/og-image.png',
+    width: 1200,
+    height: 630,
+    alt: 'VLP Technologies - Web and Mobile App Development Company in Noida and Delhi NCR',
+  },
 };
 
-export const getPageMetadata = (pageName: string) => {
-  const pages: Record<string, { title: string; description: string; keywords: string[] }> = {
-    home: {
-      title: 'VijayLaxmi Technologies | Web & Mobile App Development in Noida & Delhi NCR',
-      description: 'VLP Technologies - Specialized web development and mobile app development company in Noida and Delhi NCR. Expert in React.js, React Native, and modern web technologies.',
-      keywords: ['web development Noida', 'mobile app development Delhi', 'VLP Technologies', 'VijayLaxmi Technologies'],
+export function canonicalUrl(path = '/') {
+  if (!path || path === '/') {
+    return `${seoConfig.baseUrl}/`;
+  }
+
+  const normalized = path.startsWith('/') ? path : `/${path}`;
+  return `${seoConfig.baseUrl}${normalized.endsWith('/') ? normalized : `${normalized}/`}`;
+}
+
+export function buildPageMetadata({
+  title,
+  description,
+  path,
+  keywords = [],
+}: {
+  title: string;
+  description: string;
+  path: string;
+  keywords?: string[];
+}): Metadata {
+  const url = canonicalUrl(path);
+
+  return {
+    title,
+    description,
+    keywords: keywords.join(', '),
+    alternates: {
+      canonical: url,
     },
-    services: {
-      title: 'Web Development & Mobile App Services | VijayLaxmi Technologies Noida',
-      description: 'Custom web development, mobile app development, e-commerce solutions, UI/UX design, and cloud services by VLP Technologies in Noida and Delhi NCR.',
-      keywords: ['web development services', 'app development services', 'web design services Noida', 'mobile development services Delhi'],
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: seoConfig.brandName,
+      type: 'website',
+      locale: 'en_IN',
+      images: [seoConfig.ogImage],
     },
-    projects: {
-      title: 'Web Development & App Development Projects | VLP Technologies Noida',
-      description: 'View our portfolio of successful web and mobile app development projects delivered to clients in Noida, Delhi, and pan-India.',
-      keywords: ['web development portfolio', 'app development portfolio', 'software projects', 'development case studies'],
-    },
-    about: {
-      title: 'About VijayLaxmi Technologies | Web Development Company Noida',
-      description: 'Learn about VLP Technologies - a leading web and mobile app development company in Noida. Our team, experience, and expertise in React, Node.js, and modern technologies.',
-      keywords: ['about VLP Technologies', 'web development company Noida', 'software development team', 'tech company Delhi NCR'],
-    },
-    contact: {
-      title: 'Contact VijayLaxmi Technologies | Web Development Company Noida',
-      description: 'Get in touch with VLP Technologies in Noida for your web and mobile app development needs. Fast response, expert team, quality solutions.',
-      keywords: ['contact web developer Noida', 'hire developer Delhi', 'software development company contact', 'web development services Noida'],
-    },
-    getQuote: {
-      title: 'Get Quote for Web & App Development | VijayLaxmi Technologies',
-      description: 'Request a custom quote for your web or mobile app development project from VLP Technologies. Free consultation and detailed proposal.',
-      keywords: ['web development quote', 'app development quote', 'software development pricing', 'development cost estimate'],
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [seoConfig.ogImage.url],
     },
   };
+}
 
-  return pages[pageName] || pages.home;
-};
+export const homeFaqs = [
+  {
+    question: 'What does VLP Technologies do?',
+    answer:
+      'VLP Technologies is a web development and mobile app development company. We build SEO-optimized websites, MERN Stack applications, Next.js products, e-commerce platforms, and React Native apps for businesses in Noida, Delhi NCR, and across India.',
+  },
+  {
+    question: 'Where is VLP Technologies located?',
+    answer:
+      'VLP Technologies serves clients from Noida, Uttar Pradesh, and works with businesses across Delhi NCR, including Delhi, Greater Noida, and Ghaziabad.',
+  },
+  {
+    question: 'Do you build SEO-optimized websites?',
+    answer:
+      'Yes. SEO is built into every VLP Technologies website from the start, including technical SEO, fast page speed, mobile-first design, structured data, and clean site architecture.',
+  },
+  {
+    question: 'Which technologies does VLP Technologies use?',
+    answer:
+      'We specialize in React.js, Next.js, Node.js, MongoDB, Express, and React Native, along with performance optimization and Core Web Vitals improvements.',
+  },
+  {
+    question: 'How can I get a quote from VLP Technologies?',
+    answer:
+      'Share your project details on the Get Quote page or contact VLP Technologies by phone or email. We provide a free consultation and a clear project proposal.',
+  },
+];

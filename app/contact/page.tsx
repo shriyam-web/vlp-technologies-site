@@ -3,31 +3,19 @@ import { ContactHero } from '@/components/contact/ContactHero';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { ContactInfo } from '@/components/contact/ContactInfo';
 import { LocationMap } from '@/components/contact/LocationMap';
-import { seoConfig } from '@/lib/seoConfig';
+import { buildPageMetadata } from '@/lib/seoConfig';
 
-export const metadata: Metadata = {
-  title: 'Contact VijayLaxmi Technologies | Web Development Noida Delhi NCR',
-  description: 'Get in touch with VijayLaxmi Technologies (VLP Tech) for web and mobile app development. Located in Noida & Delhi NCR. Free consultation & quick response.',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Contact VLP Technologies | Web Development Company in Noida & Delhi NCR',
+  description: 'Contact VLP Technologies for web development and mobile app development in Noida and Delhi NCR. Free consultation and a quick response.',
+  path: '/contact',
   keywords: [
+    'contact VLP Technologies',
     'contact web developer Noida',
     'hire developers Delhi',
-    'web development services contact',
-    'app development company contact',
-    'software development Noida',
-    'tech company Noida contact',
-    'VLP Technologies contact',
-  ].join(', '),
-  openGraph: {
-    title: 'Contact VijayLaxmi Technologies | Web Development Company',
-    description: 'Reach out to VLP Technologies in Noida & Delhi NCR for your web development and app development needs.',
-    url: `${seoConfig.baseUrl}/contact`,
-    type: 'website',
-    locale: 'en_IN',
-  },
-  alternates: {
-    canonical: `${seoConfig.baseUrl}/contact`,
-  },
-};
+    'web development company contact',
+  ],
+});
 
 export default function Contact() {
   return (

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { X, ChevronRight } from "lucide-react";
+import { submitLead } from "@/lib/submitLead";
 
 export function LeadCapturePopup() {
   const [showBunny, setShowBunny] = useState(false);
@@ -76,15 +77,11 @@ export function LeadCapturePopup() {
     if (formData.name.trim() && formData.mobile.trim()) {
       setIsSubmitting(true);
       try {
-        await fetch("/api/leads", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            motive: selectedMotive,
-            name: formData.name,
-            mobile: formData.mobile,
-            formType: "bunny",
-          }),
+        await submitLead({
+          motive: selectedMotive,
+          name: formData.name,
+          mobile: formData.mobile,
+          formType: "bunny",
         });
         setStep("success");
         setTimeout(() => {

@@ -1,35 +1,21 @@
 import { Metadata } from 'next';
-import { seoConfig } from '@/lib/seoConfig';
+import { buildPageMetadata, seoConfig } from '@/lib/seoConfig';
 
-export const metadata: Metadata = {
-  title: 'MERN Stack Development in Noida | VijayLaxmi Technologies | VLP Tech',
-  description: 'Professional MERN Stack development services in Noida by VLP Technologies. Full-stack JavaScript development, scalable applications, API development. Expert MERN developers.',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'MERN Stack Development in Noida | VLP Technologies',
+  description: 'MERN Stack development in Noida by VLP Technologies. Full-stack JavaScript applications with MongoDB, Express, React, and Node.js.',
+  path: '/mern-stack-development-noida',
   keywords: [
     'MERN Stack development Noida',
-    'MERN Stack developer Noida',
-    'MERN development company',
-    'MongoDB Express React Node development',
     'full stack development Noida',
-    'JavaScript web development',
-    'React Node development',
-    'scalable web applications',
-  ].join(', '),
-  openGraph: {
-    title: 'MERN Stack Development in Noida | VijayLaxmi Technologies',
-    description: 'Expert MERN Stack development by VLP Technologies in Noida for high-performance web applications.',
-    url: `${seoConfig.baseUrl}/mern-stack-development-noida`,
-    type: 'website',
-    locale: 'en_IN',
-  },
-  alternates: {
-    canonical: `${seoConfig.baseUrl}/mern-stack-development-noida`,
-  },
-};
+    'VLP Technologies',
+  ],
+});
 
 export default function MERNStackDevelopmentNoida() {
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
         <div className="text-center mb-16">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
             MERN Stack Development in Noida
@@ -169,7 +155,7 @@ export default function MERNStackDevelopmentNoida() {
 
         <div className="mt-16 pt-8 border-t border-gray-200">
           <p className="text-gray-600 text-center text-sm">
-            VijayLaxmi Technologies | MERN Stack Development Company in Noida |
+            VLP Technologies | MERN Stack Development Company in Noida |
             <span className="font-semibold"> Phone: {seoConfig.company.phone}</span> |
             <span className="font-semibold"> Email: {seoConfig.company.email}</span>
           </p>

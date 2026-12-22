@@ -1,42 +1,27 @@
 import { Metadata } from 'next';
-import { seoConfig } from '@/lib/seoConfig';
+import { buildPageMetadata, seoConfig } from '@/lib/seoConfig';
 
-export const metadata: Metadata = {
-  title: 'React Native Development in Delhi | VijayLaxmi Technologies | VLP Tech',
-  description: 'Professional React Native development services in Delhi & NCR by VLP Technologies. Cross-platform mobile apps, iOS Android development. Expert React Native developers.',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'React Native Development in Delhi | VLP Technologies',
+  description: 'React Native development in Delhi and NCR by VLP Technologies. Cross-platform iOS and Android apps with native-like performance.',
+  path: '/react-native-development-delhi',
   keywords: [
     'React Native development Delhi',
-    'React Native developer Delhi',
     'cross-platform app development Delhi',
-    'React Native development company Delhi',
-    'React Native Delhi NCR',
-    'iOS Android development Delhi',
-    'mobile app development React Native',
-    'hire React Native developer Delhi',
-    'React Native development services Delhi',
-  ].join(', '),
-  openGraph: {
-    title: 'React Native Development in Delhi | VijayLaxmi Technologies',
-    description: 'Expert React Native development services in Delhi & NCR for iOS and Android applications by VLP Technologies.',
-    url: `${seoConfig.baseUrl}/react-native-development-delhi`,
-    type: 'website',
-    locale: 'en_IN',
-  },
-  alternates: {
-    canonical: `${seoConfig.baseUrl}/react-native-development-delhi`,
-  },
-};
+    'VLP Technologies',
+  ],
+});
 
 export default function ReactNativeDevelopmentDelhi() {
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
         <div className="text-center mb-16">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
             React Native Development in Delhi & NCR
           </h1>
           <p className="text-xl text-gray-600 mb-8">
-            VijayLaxmi Technologies - Expert React Native developers building cross-platform mobile apps in Delhi
+            VLP Technologies - Expert React Native developers building cross-platform mobile apps in Delhi
           </p>
         </div>
 
@@ -168,7 +153,7 @@ export default function ReactNativeDevelopmentDelhi() {
 
         <div className="mt-16 pt-8 border-t border-gray-200">
           <p className="text-gray-600 text-center text-sm">
-            VijayLaxmi Technologies | React Native Development Company in Delhi & NCR |
+            VLP Technologies | React Native Development Company in Delhi & NCR |
             <span className="font-semibold"> Phone: {seoConfig.company.phone}</span> |
             <span className="font-semibold"> Email: {seoConfig.company.email}</span>
           </p>

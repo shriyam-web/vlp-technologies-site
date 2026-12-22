@@ -71,14 +71,14 @@ export function Hero() {
                 <span>Trusted by Indian Businesses</span>
               </div>
               <h1 className="text-4xl lg:text-6xl font-bold text-white leading-tight">
-                Transform Your Business with
+                VLP Technologies
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-yellow-300">
-                  {' '}Expert Tech Solutions
+                  {' '}Web & Mobile App Development in Noida
                 </span>
               </h1>
               <p className="text-xl text-gray-300 max-w-lg">
-                We help businesses across India scale faster with cutting-edge web and mobile applications. 
-                From startups to enterprises, we've delivered 50+ successful projects with 100% client satisfaction.
+                VLP Technologies builds SEO-optimized websites and mobile apps for businesses in Noida, Delhi NCR, and across India.
+                From startups to enterprises, we have delivered 50+ successful projects with a focus on speed, rankings, and conversions.
               </p>
             </div>
 
@@ -139,7 +139,7 @@ export function Hero() {
                 <div className="bg-white rounded-3xl w-full h-full overflow-hidden relative">
                   <Image 
                     src="/hero.webp" 
-                    alt="Indian Professional" 
+                    alt="VLP Technologies web and mobile app development team" 
                     fill
                     className="w-full h-full object-cover"
                     priority

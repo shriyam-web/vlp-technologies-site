@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Send, CheckCircle } from 'lucide-react';
+import { submitLead } from '@/lib/submitLead';
 
 export function ContactForm() {
   const [formData, setFormData] = useState({
@@ -12,29 +13,23 @@ export function ContactForm() {
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
+    setError('');
     
     try {
-      const response = await fetch('/api/leads', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...formData,
-          formType: 'contact'
-        }),
+      await submitLead({
+        ...formData,
+        formType: 'contact'
       });
-
-      if (response.ok) {
-        setIsSubmitted(true);
-        setFormData({ name: '', email: '', phone: '', message: '' });
-      } else {
-        console.error('Failed to submit form');
-      }
-    } catch (error) {
-      console.error('Error submitting form:', error);
+      setIsSubmitted(true);
+      setFormData({ name: '', email: '', phone: '', message: '' });
+    } catch (submitError) {
+      console.error('Error submitting form:', submitError);
+      setError('Message could not be sent. Please try again, or email us directly.');
     } finally {
       setIsLoading(false);
     }
@@ -134,6 +129,12 @@ export function ContactForm() {
             placeholder="Tell us about your project requirements..."
           />
         </div>
+
+        {error && (
+          <p className="text-sm text-red-600" role="alert">
+            {error}
+          </p>
+        )}
 
         <button
           type="submit"

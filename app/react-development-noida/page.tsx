@@ -1,42 +1,27 @@
 import { Metadata } from 'next';
-import { seoConfig } from '@/lib/seoConfig';
+import { buildPageMetadata, seoConfig } from '@/lib/seoConfig';
 
-export const metadata: Metadata = {
-  title: 'React.js Development in Noida | VijayLaxmi Technologies | VLP Tech',
-  description: 'Expert React.js development services in Noida by VLP Technologies. Custom React applications, React components, Next.js development. Expert React developers in Noida.',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'React.js Development in Noida | VLP Technologies',
+  description: 'React.js development in Noida by VLP Technologies. Custom React applications, reusable components, and Next.js builds for fast, scalable products.',
+  path: '/react-development-noida',
   keywords: [
     'React development Noida',
     'React.js developer Noida',
-    'React development company Noida',
-    'React.js development services Noida',
-    'Next.js development Noida',
-    'React web development Noida',
-    'React component development',
-    'React application development Noida',
-    'hire React developer Noida',
-  ].join(', '),
-  openGraph: {
-    title: 'React.js Development in Noida | VijayLaxmi Technologies',
-    description: 'Expert React.js development services in Noida using latest technologies and best practices by VLP Technologies.',
-    url: `${seoConfig.baseUrl}/react-development-noida`,
-    type: 'website',
-    locale: 'en_IN',
-  },
-  alternates: {
-    canonical: `${seoConfig.baseUrl}/react-development-noida`,
-  },
-};
+    'VLP Technologies',
+  ],
+});
 
 export default function ReactDevelopmentNoida() {
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
         <div className="text-center mb-16">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
             React.js Development in Noida
           </h1>
           <p className="text-xl text-gray-600 mb-8">
-            VijayLaxmi Technologies - Expert React developers in Noida building scalable web applications
+            VLP Technologies - Expert React developers in Noida building scalable web applications
           </p>
         </div>
 
@@ -162,7 +147,7 @@ export default function ReactDevelopmentNoida() {
 
         <div className="mt-16 pt-8 border-t border-gray-200">
           <p className="text-gray-600 text-center text-sm">
-            VijayLaxmi Technologies | React.js Development Company in Noida |
+            VLP Technologies | React.js Development Company in Noida |
             <span className="font-semibold"> Phone: {seoConfig.company.phone}</span> |
             <span className="font-semibold"> Email: {seoConfig.company.email}</span>
           </p>

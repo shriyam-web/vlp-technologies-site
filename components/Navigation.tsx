@@ -39,8 +39,8 @@ export function Navigation() {
         : "bg-transparent"
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <Link href="/" className="flex items-center">
+        <div className="flex justify-between items-center h-24">
+          <Link href="/" className="flex items-center py-2">
             <div className={`transition-all duration-300 ${
               shouldShowNavBackground || isHomepage
                 ? "opacity-100"
@@ -49,9 +49,9 @@ export function Navigation() {
               <Image 
                 src={shouldShowNavBackground || isHomepage ? "/white.png" : "/color png.png"}
                 alt="VLP Technologies Logo" 
-                width={117} 
-                height={117}
-                className="h-20 w-auto pt-2"
+                width={140} 
+                height={140}
+                className="h-[4.75rem] w-auto object-contain"
                 priority
               />
             </div>

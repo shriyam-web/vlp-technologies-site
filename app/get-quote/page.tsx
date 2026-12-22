@@ -1,32 +1,19 @@
 import { Metadata } from 'next';
 import { QuoteHero } from '@/components/quote/QuoteHero';
 import { QuoteForm } from '@/components/quote/QuoteForm';
-import { seoConfig } from '@/lib/seoConfig';
+import { buildPageMetadata } from '@/lib/seoConfig';
 
-export const metadata: Metadata = {
-  title: 'Get Quote for Web & App Development | VijayLaxmi Technologies',
-  description: 'Request a custom quote for your web development or mobile app project from VLP Technologies in Noida & Delhi NCR. Free consultation, detailed proposal, competitive pricing.',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Get a Quote for Web & App Development | VLP Technologies',
+  description: 'Request a custom quote for your web development or mobile app project from VLP Technologies in Noida and Delhi NCR. Free consultation and a detailed proposal.',
+  path: '/get-quote',
   keywords: [
     'web development quote',
     'app development quote',
-    'software development quote',
-    'development pricing',
-    'project estimate',
-    'cost calculation',
+    'VLP Technologies quote',
     'free consultation',
-    'custom development pricing',
-  ].join(', '),
-  openGraph: {
-    title: 'Get Quote for Web & App Development | VijayLaxmi Technologies',
-    description: 'Request a free quote for your web or app development project from VLP Technologies.',
-    url: `${seoConfig.baseUrl}/get-quote`,
-    type: 'website',
-    locale: 'en_IN',
-  },
-  alternates: {
-    canonical: `${seoConfig.baseUrl}/get-quote`,
-  },
-};
+  ],
+});
 
 export default function GetQuote() {
   return (

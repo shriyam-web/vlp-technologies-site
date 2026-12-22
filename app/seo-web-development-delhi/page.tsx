@@ -1,40 +1,27 @@
 import { Metadata } from 'next';
-import { seoConfig } from '@/lib/seoConfig';
+import { buildPageMetadata, seoConfig } from '@/lib/seoConfig';
 
-export const metadata: Metadata = {
-  title: 'SEO-Optimized Web Development in Delhi | VijayLaxmi Technologies',
-  description: 'Expert SEO web development services in Delhi & NCR by VLP Technologies. High-ranking, conversion-focused websites. MERN Stack & Next.js specialists.',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'SEO-Optimized Web Development in Delhi | VLP Technologies',
+  description: 'SEO web development in Delhi and NCR by VLP Technologies. High-ranking, conversion-focused websites built with MERN Stack and Next.js.',
+  path: '/seo-web-development-delhi',
   keywords: [
     'SEO web development Delhi',
     'SEO optimized website Delhi',
-    'high ranking website Delhi NCR',
-    'organic traffic web development',
-    'SEO friendly web design Delhi',
-    'search engine optimized websites Delhi',
-    'ranking web developer Delhi',
-  ].join(', '),
-  openGraph: {
-    title: 'SEO-Optimized Web Development in Delhi | VijayLaxmi Technologies',
-    description: 'Premium SEO web development services in Delhi & NCR by VLP Technologies.',
-    url: `${seoConfig.baseUrl}/seo-web-development-delhi`,
-    type: 'website',
-    locale: 'en_IN',
-  },
-  alternates: {
-    canonical: `${seoConfig.baseUrl}/seo-web-development-delhi`,
-  },
-};
+    'VLP Technologies',
+  ],
+});
 
 export default function SEOWebDevelopmentDelhi() {
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
         <div className="text-center mb-16">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
             SEO-Optimized Web Development in Delhi & NCR
           </h1>
           <p className="text-xl text-gray-600 mb-8">
-            Rank higher on Google with SEO-first web development by VijayLaxmi Technologies
+            Rank higher on Google with SEO-first web development by VLP Technologies
           </p>
         </div>
 
@@ -156,7 +143,7 @@ export default function SEOWebDevelopmentDelhi() {
 
         <div className="mt-16 pt-8 border-t border-gray-200">
           <p className="text-gray-600 text-center text-sm">
-            VijayLaxmi Technologies | SEO Web Development Company in Delhi & NCR |
+            VLP Technologies | SEO Web Development Company in Delhi & NCR |
             <span className="font-semibold"> Phone: {seoConfig.company.phone}</span> |
             <span className="font-semibold"> Email: {seoConfig.company.email}</span>
           </p>
